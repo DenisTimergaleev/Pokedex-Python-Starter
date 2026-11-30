@@ -10,6 +10,9 @@ def pokemon_searcher():
     for pokemon in data:
         if type in pokemon["type"]:
             print(pokemon["name"][language])
+        elif type in pokemon != pokemon["type"]:
+            print("unavailble")
+
 pokemon_searcher()
 
 
