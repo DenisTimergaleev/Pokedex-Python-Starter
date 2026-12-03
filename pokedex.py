@@ -3,15 +3,6 @@ pokedex = open("./pokedex.json", encoding="utf8")
 data = json.load(pokedex)
 
 language = input("What language do you want to print,english, french, japanese, chinese")
-found = False
-while found == False:
-    for pokemon in data:
-        if language in pokemon['name']:
-                print(pokemon["name"][language])
-                found = True
-        break
-    if found == False:
-        print("unavaliable")
 
 def pokemon_searcher():
         type = input("What type of pokemon would you like to find?").capitalize()
@@ -24,9 +15,17 @@ def pokemon_searcher():
             print("unavailble")
 pokemon_searcher()
 
-
-
-
+def pokemon_finder():
+    found_name = False
+    while found_name == False:
+        search = input("enter the name of the pokemon your searching for").lower()
+        for pokemon in data:
+            if search in pokemon["name"]["english"].lower():
+                print (pokemon["name"]["english"])
+                found_name = True
+        if found_name == False:
+            print("no pokemon availble please try again")
+pokemon_finder()
 
 
 
