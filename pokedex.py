@@ -1,6 +1,8 @@
 import json
 pokedex = open("./pokedex.json", encoding="utf8")
 data = json.load(pokedex)
+moves = open("./moves.json",encoding="utf8")
+data2 = json.load(moves)
 
 language = input("What language do you want to print,english, french, japanese, chinese")
 
@@ -30,8 +32,23 @@ pokemon_finder()
 def pokemon_moves():
     found_pokemon = False
     while found_pokemon == False:
+        moves = input("enter a pokemons name to see its moves").lower()
+        for pokemon in data:
+            if pokemon["name"]["english"].lower() == moves:
+                found_pokemon = True
+            if found_pokemon == False:
+                print("please try again")
+
+    found_move = False
+    while found_move == False:
         for move in data2:
-            if move["type"] in pokemon ["type"]:
+         if move["type"] in pokemon ["type"]:
+                print(f"{move["ename"]} ({move["type"]})-power: {move["power"]},accuracy: {move['accuracy']}, PP: {move['pp']}")
+        found_move = True
+        if found_move == False:
+                print("No pokemon found for that name please try again")
+pokemon_moves()
+            
 
 
 
