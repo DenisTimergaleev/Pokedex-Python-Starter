@@ -27,7 +27,11 @@ def pokemon_finder():
             print("no pokemon availble please try again")
 pokemon_finder()
 
-
+def pokemon_moves():
+    found_pokemon = False
+    while found_pokemon == False:
+        for move in data2:
+            if move["type"] in pokemon ["type"]:
 
 
 
